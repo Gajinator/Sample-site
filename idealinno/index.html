@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Idealinno Furniture - sample design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe9;--alt:#ebe5dc;--ink:#1b1511;--soft:#6b6058;--acc:#5e3b22;--line:#ddd5ca;--sans:'Archivo',system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.sample{font:12px/1.45 system-ui,sans-serif;background:#111;color:#cfcfcf;padding:7px 16px;text-align:center}.sample strong{color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font:800 18px var(--sans);letter-spacing:-.03em;text-decoration:none;text-transform:lowercase}
+.links{display:flex;gap:28px;font-size:14px}.links a{text-decoration:none;color:var(--soft)}.links a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 24px;font:600 16px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;min-height:48px;transition:transform .2s}
+.pill.solid{background:var(--ink);color:var(--bg)}.pill.solid:hover{transform:translateY(-1px)}
+.pill.line{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent;color:var(--ink)}
+nav .pill{padding:9px 18px;min-height:38px;font-size:14px}
+h2{font:600 clamp(34px,5vw,62px)/1 var(--sans);letter-spacing:-.035em;margin:0}
+h3{font:600 20px/1.2 var(--sans);letter-spacing:-.015em;margin:0}
+p{margin:0}
+section{padding:clamp(72px,10vw,140px) 0}
+.kick{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:16px}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.stage{position:relative;height:min(88svh,900px);min-height:560px}
+.name{position:absolute;left:0;right:0;top:2%;margin:0;text-align:center;font:800 clamp(72px,18.5vw,300px)/.86 var(--sans);letter-spacing:-.065em;text-transform:lowercase;color:var(--ink);transition:opacity 1s ease,transform 1.2s cubic-bezier(.6,0,.2,1);user-select:none}
+.film{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:88%;aspect-ratio:1;transition:left 1.4s cubic-bezier(.6,0,.2,1),transform 1.4s cubic-bezier(.6,0,.2,1)}
+.film video,.film img{width:100%;height:100%;display:block;object-fit:contain}
+.film video{-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 86%,transparent);mask-composite:intersect}
+.film img.alt{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.film.still img.alt{opacity:1}.film.still video{opacity:0}
+.opaque .film video{mix-blend-mode:multiply}
+.thumbs{position:absolute;right:28px;top:50%;transform:translateY(-38%);display:grid;gap:12px;z-index:3}
+.thumbs button{width:84px;height:100px;border-radius:10px;border:0;padding:0;background:var(--alt);cursor:pointer;overflow:hidden;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.thumbs{transition:opacity .6s}
+.ctl{position:absolute;left:28px;bottom:22px;z-index:3;display:flex;gap:10px}
+.stage:not(:has(.film.still)) .ctl{display:none}
+.ctl button{font:600 13px/1 var(--sans);border:0;border-radius:999px;padding:11px 16px;min-height:40px;background:rgba(27,21,17,.07);color:var(--ink);cursor:pointer}
+.under{padding:28px 0 0;text-align:center}
+.under .lede{font-size:clamp(18px,1.7vw,22px);color:var(--soft);max-width:34em;margin:0 auto}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.rate{margin-top:20px;font-size:14px;color:var(--soft)}
+/* two ways */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.way{background:#fbf8f3;border-radius:24px;padding:34px;display:flex;flex-direction:column;gap:14px;text-decoration:none;min-height:240px;transition:transform .25s}
+.way:hover{transform:translateY(-3px)}
+.way b{font:600 clamp(28px,3.2vw,40px)/1 var(--sans);letter-spacing:-.03em}
+.way span{color:var(--soft);max-width:26em}
+.way em{margin-top:auto;font-style:normal;font-weight:600}
+.way.dark{background:var(--ink);color:var(--bg)}.way.dark span{color:#bfb3a6}
+/* range */
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--alt);width:max-content;max-width:100%;overflow-x:auto;margin:32px 0 28px}
+.tabs button{font:600 14px/1 var(--sans);border:0;background:transparent;color:var(--soft);padding:11px 16px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap}
+.tabs button[aria-selected=true]{background:#fbf8f3;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fbf8f3;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card .ph{aspect-ratio:4/3;background:var(--alt)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .bd small{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.card .bd p{font-size:15px;color:var(--soft)}
+.card .bd a{margin-top:auto;padding-top:12px;font-weight:600;font-size:15px}
+/* custom */
+.studio{background:#fbf8f3;border-radius:28px;padding:clamp(20px,3vw,44px);display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.stage2{background:var(--bg);border-radius:18px;aspect-ratio:4/3;overflow:hidden;position:relative}
+.stage2 svg{width:100%;height:100%}
+.stage2 .tag{position:absolute;left:16px;top:14px;font:600 12px/1 var(--sans);letter-spacing:.08em;color:var(--soft)}
+.controls{display:grid;gap:24px}
+.controls .pair{display:flex;justify-content:space-between;align-items:baseline}
+label.c,span.c{display:block;font-size:14px;color:var(--soft);margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.num{display:flex;align-items:baseline;gap:6px}
+.num input{font:400 32px/1 var(--sans);font-variant-numeric:tabular-nums;width:4.2ch;padding:2px 0;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);text-align:right;-moz-appearance:textfield}
+.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.num small{font:500 15px var(--sans);color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:500 15px/1 var(--sans);padding:11px 16px;border-radius:999px;border:0;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;min-height:44px;min-width:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;font:500 13px/1.2 var(--sans);color:var(--soft)}
+.sw button i{width:54px;height:54px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:box-shadow .2s}
+.sw button[aria-pressed=true]{color:var(--ink)}.sw button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.sw button,.sw button[aria-pressed=true]{background:none;box-shadow:none;border-radius:0;padding:4px 0;min-height:0;min-width:56px}
+.sw .walnut i{background:repeating-linear-gradient(92deg,#3a2112 0 3px,#4d2d18 3px 7px,#2c190d 7px 9px),#3a2112}
+.sw .oak i{background:repeating-linear-gradient(88deg,#b48a5c 0 4px,#c69c6c 4px 9px,#a37a4e 9px 11px)}
+.sw .white i{background:#efece6}
+.sw .grey i{background:#8d8f90}
+.warn{font-size:14px;color:#8a3b12;min-height:1.2em}.hint{font-size:14px;color:var(--soft);margin-top:6px}
+.dim text{font:600 13px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}.dim line,.dim path{stroke:var(--ink);stroke-width:1}
+.note{font-size:14px;color:var(--soft)}
+/* craft */
+.craft{background:#1a1410;color:#efe6da}
+.craft .row{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.craft img{width:100%;border-radius:20px;display:block}
+.craft h2{font:500 clamp(48px,6vw,92px)/.9 var(--serif);letter-spacing:-.01em}
+.craft ol{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:20px;counter-reset:c}
+.craft li{counter-increment:c;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.craft li::before{content:counter(c,decimal-leading-zero);font:600 12px/1.9 var(--sans);color:#c9a57c}
+.craft li b{display:block;font-weight:600}.craft li span{color:#b9ab9b;font-size:15px}
+.craft .fine{margin-top:26px;font-size:12px;color:#8f8070}
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.rv{background:#fbf8f3;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.rv small{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.rv p{font:500 22px/1.3 var(--serif)}
+.rv span{margin-top:auto;font-size:14px;color:var(--soft)}
+/* visit */
+.visit{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.lede{font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:var(--soft)}
+.hours{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hours li.today{font-weight:700}.hours li span:last-child{color:var(--soft)}
+footer{padding:36px 0 110px;font-size:13px;color:var(--soft)}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;justify-content:center;width:56px;height:56px;background:#1fa855;color:#fff;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.wa svg{width:26px;height:26px}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+@media (max-width:860px){
+ .links{display:none}.ways,.grid,.rev,.studio,.craft .row,.visit{grid-template-columns:1fr}
+ .stage{height:auto;min-height:0;padding-top:14px}
+ .name{position:relative;font-size:21vw;top:0}
+ .film{position:relative;left:auto;transform:none;width:100%;height:auto;margin:-9vw auto 0}
+ .thumbs{position:static;transform:none;display:flex;justify-content:center;margin:8px 0 0}
+ .thumbs button{width:68px;height:80px}
+ .ctl{position:static;justify-content:center;margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
+.close{padding:clamp(40px,6vw,80px) 0}
+.cwrap{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(24px,5vw,72px);max-width:1280px;margin:0 auto;padding:0 28px}
+.cwrap img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;display:block}
+.ctext .piece{font:500 clamp(58px,7.4vw,118px)/.86 var(--serif);letter-spacing:-.02em;margin:0}
+.ctext .piece i{font-style:normal;display:block;padding-left:.9em}
+.ctext .what{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:28px 0 10px}
+.ctext .d{font-size:16px;color:var(--soft);max-width:30em}
+.ctext .tag{display:inline-block;margin-top:14px;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+@media (max-width:860px){.cwrap{grid-template-columns:1fr}}
+
+.links{align-items:center}.dd{position:relative}.dd>button{font:inherit;font-size:14px;color:inherit;background:none;border:0;cursor:pointer;padding:6px 0;opacity:.85}.dd i{font-style:normal;font-size:10px;margin-left:3px}
+.dd .menu{position:absolute;top:100%;left:-14px;min-width:230px;background:#fbf8f3;border-radius:14px;padding:8px;box-shadow:0 18px 40px -14px rgba(0,0,0,.35);display:none;z-index:40}
+@media(hover:hover){.dd:hover .menu{display:block}}.dd.open .menu{display:block}
+.dd .menu a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#1b1511}.dd .menu a:hover{background:rgba(0,0,0,.05)}
+.burger{display:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.06);cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center;margin-left:10px}.burger span{display:block;width:16px;height:2px;background:#1b1511;border-radius:2px}
+.mnav{background:#fbf8f3;color:#1b1511;max-height:calc(100svh - 60px);overflow:auto;padding:8px 0 18px;position:relative;z-index:40}.mnav .wrap{display:block;height:auto}
+.mnav a:not(.pill),.mnav summary{display:block;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.08);text-decoration:none;font-size:16px;cursor:pointer;color:#1b1511}.mnav details a{padding-left:18px;font-size:15px;opacity:.75}.mnav .pill{margin-top:14px;display:flex}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;font-size:14px;margin-bottom:26px}.fcols b{display:block;margin-bottom:8px;color:#1b1511}.fcols a,.fcols span{display:block;padding:4px 0;text-decoration:none;color:inherit}.fcols p{margin:0}.fcols .fb{font-size:18px}
+.fine{font-size:12px;margin:0;opacity:.85}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:40px}.dl ul{list-style:none;margin:18px 0 0;padding:0}.dl li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)}.dl li span:last-child{color:#7a6e64;text-align:right}.dl .tag{font-size:12px;color:#7a6e64;margin-top:12px}
+@media(max-width:860px){.burger{display:flex}.fcols,.dl{grid-template-columns:1fr}}
+details.fold{border:1.5px solid var(--line);border-radius:14px;padding:0 14px;margin:12px 0}details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-weight:600;min-height:44px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary span{font-weight:400;opacity:.75;text-align:right}details.fold>summary::after{content:"▾";transition:transform .2s}details.fold[open]>summary::after{transform:rotate(180deg)}details.fold[open]{padding-bottom:14px}.talk{text-align:center;max-width:640px}.talk p{opacity:.8}.talk .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.talk .acts>*{font:inherit;cursor:pointer}.tod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dpick{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.dpick label,.tsel{display:grid;gap:4px;font-size:13px;opacity:.9}.dpick select,.tsel select{font:inherit;font-size:15px;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;min-height:46px;width:100%}.dpick option,.tsel option{color:#111;background:#fff}.fold .form{grid-template-columns:1fr!important}.tsel{margin-top:10px}.visit{grid-template-columns:1fr!important}</style><script src="pick.js"></script>
+</head><body>
+<div class="sample" role="note"><strong>Sample design.</strong> Not Idealinno's official website.</div>
+<nav><div class="wrap"><a class="brand" href="#">idealinno</a><div class="links"><div class="dd"><button type="button" aria-expanded="false">Furniture <i aria-hidden="true">▾</i></button><div class="menu"><a href="#range" data-pick="#tabs [data-k=\"wardrobe\"]">Wardrobes</a><a href="#range" data-pick="#tabs [data-k=\"kitchen\"]">Kitchens</a><a href="#range" data-pick="#tabs [data-k=\"shelving\"]">Shelving</a><a href="#range" data-pick="#tabs [data-k=\"tv\"]">TV walls</a><a href="#range" data-pick="#tabs [data-k=\"floor\"]">Flooring</a><a href="#custom">Custom order</a></div></div><a href="#craft">How it's made</a><a href="#visit">Visit</a></div><a class="pill solid" href="https://wa.me/2348029578691?text=Hello%20Idealinno%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">Get a quote</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button></div><div class="mnav" id="mnav" hidden><div class="wrap"><details><summary>Furniture</summary><a href="#range" data-pick="#tabs [data-k=\"wardrobe\"]">Wardrobes</a><a href="#range" data-pick="#tabs [data-k=\"kitchen\"]">Kitchens</a><a href="#range" data-pick="#tabs [data-k=\"shelving\"]">Shelving</a><a href="#range" data-pick="#tabs [data-k=\"tv\"]">TV walls</a><a href="#range" data-pick="#tabs [data-k=\"floor\"]">Flooring</a><a href="#custom">Custom order</a></details><a href="#craft">How it's made</a><a href="#visit">Visit</a><a class="pill solid" href="tel:08029578691">Call 0802 957 8691</a></div></div></nav>
+<header class="hero" id="hero">
+ <div class="stage" id="stage">
+  <h1 class="name">idealinno</h1>
+  <div class="film" id="film">
+   <video id="v" muted playsinline loop autoplay preload="auto" poster="poster.webp" aria-label="A walnut armchair turning slowly"></video>
+   <img class="alt" id="alt" alt="">
+  </div>
+  <div class="thumbs" id="thumbs" aria-label="Other angles">
+   <button type="button" data-src="c_front.webp" aria-pressed="false" aria-label="Front view"><img src="c_front.webp" alt=""></button>
+   <button type="button" data-src="c_side.webp" aria-pressed="false" aria-label="Side view"><img src="c_side.webp" alt=""></button>
+   <button type="button" data-src="c_back.webp" aria-pressed="false" aria-label="Back view"><img src="c_back.webp" alt=""></button>
+  </div>
+  <div class="ctl"><button type="button" id="again">Back to the turning chair</button></div>
+ </div>
+ <div class="wrap under">
+  <p class="lede">Wardrobes, kitchens, shelving and TV walls, made to your measurements in Magodo.</p>
+  <div class="cta"><a class="pill solid" href="#range">See ready-made pieces</a><a class="pill line" href="#custom">Start a custom order</a></div>
+  <p class="rate">★ 4.9 · 61 Google reviews</p>
+ </div>
+</header>
+
+<section class="close" id="close"><div class="cwrap">
+ <img class="reveal" src="close.webp" alt="Close-up of the walnut armchair, where the arm meets the front leg">
+ <div class="ctext reveal"><p class="piece">Walnut<i>armchair</i></p>
+  <p class="what">Solid walnut · hand-shaped joints</p>
+  <p class="d">The arm runs into the back in one curve, and the legs are shaped so the joint feels smooth under your hand. A fabric seat cushion sits on a walnut frame.</p>
+  <span class="tag">Sample piece</span>
+  <div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="pill solid" href="#custom">Ask for one made</a></div></div>
+</div></section>
+<section id="ways" style="padding-bottom:0"><div class="wrap">
+ <p class="kick">Two ways to buy</p><h2 class="reveal">Pick a piece, or have one made.</h2>
+ <div class="ways reveal">
+  <a class="way" href="#range"><b>Ready-made</b><span>Pieces from the workshop's range. Ask about one and we'll tell you what's in stock.</span><em>See the range →</em></a>
+  <a class="way dark" href="#custom"><b>Custom order</b><span>Give us your wall size and finish. We send a drawing and a price before anything is cut.</span><em>Size yours →</em></a>
+ </div>
+</div></section>
+
+<section id="range"><div class="wrap">
+ <p class="kick">The range</p><h2 class="reveal">What the workshop makes.</h2>
+ <div class="tabs" role="tablist" id="tabs">
+  <button role="tab" aria-selected="true" data-k="all">All</button><button role="tab" aria-selected="false" data-k="wardrobe">Wardrobes</button><button role="tab" aria-selected="false" data-k="kitchen">Kitchens</button><button role="tab" aria-selected="false" data-k="shelving">Shelving</button><button role="tab" aria-selected="false" data-k="tv">TV walls</button><button role="tab" aria-selected="false" data-k="floor">Flooring</button>
+ </div>
+ <div class="grid" id="grid">
+  <article class="card" data-k="wardrobe"><div class="ph"><img src="w_open.webp" alt="Walnut four-door wardrobe, doors open" loading="lazy"></div><div class="bd"><small>Sample piece</small><h3>Fitted wardrobes</h3><p>Hanging space, shelves and drawers, in the finish you pick.</p><a href="ASK:a wardrobe" target="_blank" rel="noopener">Ask about wardrobes →</a></div></article>
+  <article class="card" data-k="kitchen"><div class="ph"><img src="kitchen.webp" alt="Walnut base cabinets with white wall units" loading="lazy"></div><div class="bd"><small>Sample piece</small><h3>Kitchen cabinets</h3><p>Base and wall units, made to fit around your appliances.</p><a href="ASK:kitchen cabinets" target="_blank" rel="noopener">Ask about kitchens →</a></div></article>
+  <article class="card" data-k="shelving"><div class="ph"><img src="display.webp" alt="Walnut display cabinet with glass doors" loading="lazy"></div><div class="bd"><small>Sample piece</small><h3>Display cabinets</h3><p>Glass doors and lit shelves for the things you want on show.</p><a href="ASK:a display cabinet" target="_blank" rel="noopener">Ask about shelving →</a></div></article>
+  <article class="card" data-k="tv"><div class="ph"><img src="tv.webp" alt="TV wall with a marble-look panel and walnut slats" loading="lazy"></div><div class="bd"><small>Sample piece</small><h3>TV wall units</h3><p>Panels, slats and a low console, with space for the cables.</p><a href="ASK:a TV wall unit" target="_blank" rel="noopener">Ask about TV walls →</a></div></article>
+  <article class="card" data-k="floor"><div class="ph"><img src="floor.webp" alt="Wood plank flooring" loading="lazy"></div><div class="bd"><small>Sample piece</small><h3>Wood flooring</h3><p>Plank and patterned wood floors, laid by the same team.</p><a href="ASK:wood flooring" target="_blank" rel="noopener">Ask about flooring →</a></div></article>
+ </div>
+ <p class="note" style="margin-top:18px">Pieces are rendered samples of the kinds of work on the workshop's Google Maps photos. Prices and stock come from the workshop.</p>
+</div></section>
+
+<section id="custom" style="padding-top:0"><div class="wrap">
+ <p class="kick">Custom order</p><h2 class="reveal">Size it to your wall.</h2>
+ <div class="studio reveal">
+  <div><div class="stage2"><span class="tag">FRONT ELEVATION · MM</span><svg id="wd" viewBox="0 0 640 480" role="img" aria-label="Wardrobe drawing that updates as you change the sizes"></svg></div></div>
+  <div class="controls">
+   <p class="note">Put in your wall size and we'll send back a drawing and a price.</p>
+   <div><div class="pair"><label class="c" for="wn">Width</label><span class="num"><input id="wn" type="number" inputmode="numeric" min="900" max="3600" value="2400"><small>mm</small></span></div><input id="w" type="range" min="900" max="3600" step="10" value="2400" aria-label="Width slider"></div>
+   <div><div class="pair"><label class="c" for="hn">Height</label><span class="num"><input id="hn" type="number" inputmode="numeric" min="1800" max="2800" value="2400"><small>mm</small></span></div><input id="h" type="range" min="1800" max="2800" step="10" value="2400" aria-label="Height slider"></div>
+   <p class="warn" id="szw" role="status"></p>
+   <details class="fold"><summary>Doors and finish <span>4 doors · Walnut</span></summary><div><span class="c">Doors</span><div class="seg" id="dcount"><button data-v="2" aria-pressed="false">2</button><button data-v="3" aria-pressed="false">3</button><button data-v="4" aria-pressed="true">4</button><button data-v="5" aria-pressed="false">5</button><button data-v="6" aria-pressed="false">6</button></div><p class="hint" id="dhint"></p></div>
+   <div><span class="c">Finish</span><div class="sw seg" id="fin"><button class="walnut" data-v="Walnut" aria-pressed="true"><i></i>Walnut</button><button class="oak" data-v="Oak" aria-pressed="false"><i></i>Oak</button><button class="white" data-v="Matte white" aria-pressed="false"><i></i>Matte white</button><button class="grey" data-v="Grey" aria-pressed="false"><i></i>Grey</button></div></div></details>
+   <a class="pill solid" id="send" href="#" target="_blank" rel="noopener">Ask for a quote on WhatsApp</a>
+  </div>
+ </div>
+</div></section>
+
+<section id="work" class="gwrap" style="padding-top:0"><div class="wrap" style="text-align:center">
+ <p class="kick">Our work</p><h2 class="reveal">Pieces from the workshop.</h2>
+ <p class="note" style="margin-top:12px">Tap the photos to swipe through them. These are stand-ins until the workshop sends photos of jobs it has done.</p>
+ <div class="pstack" aria-label="Photos of past work. Tap to open.">
+  <figure><img src="p1.webp" alt="Stand-in photo: open wardrobe"><figcaption><b>Your photo here</b></figcaption></figure>
+  <figure><img src="p2.webp" alt="Stand-in photo: fitted kitchen"><figcaption><b>Your photo here</b></figcaption></figure>
+  <figure><img src="p3.webp" alt="Stand-in photo: tv wall unit"><figcaption><b>Your photo here</b></figcaption></figure>
+  <figure><img src="p4.webp" alt="Stand-in photo: display cabinet"><figcaption><b>Your photo here</b></figcaption></figure>
+  <figure><img src="p5.webp" alt="Stand-in photo: wardrobe from the side"><figcaption><b>Your photo here</b></figcaption></figure>
+  <button type="button" class="open">See all photos</button>
+ </div>
+</div></section>
+<section class="craft" id="craft"><div class="wrap row">
+ <img class="reveal" src="w_craft.webp" alt="Close-up of a walnut drawer corner with dovetail joints" loading="lazy">
+ <div class="reveal"><p class="kick" style="color:#a8988a">How it's made</p><h2>Made to<br>last a lifetime.</h2>
+  <ol><li><div><b>Joined corners</b><span>Drawers held at the corners with dovetails, so they don't pull apart.</span></div></li>
+  <li><div><b>Soft-close hinges</b><span>Doors close quietly and stay lined up.</span></div></li>
+  <li><div><b>Drawn before it's cut</b><span>You approve a drawing with every size on it first.</span></div></li></ol>
+  <p class="fine">Joinery shown is typical, for this sample. The workshop confirms the details on each job.</p></div>
+</div></section>
+
+<section id="details"><div class="wrap talk"><h2>Prices, on a call.</h2><p>Every piece is made to your size and finish, so the price comes after a short call. Book a call or chat with us.</p><div class="acts"><button type="button" class="pill solid" data-chat="call">Book a call</button><button type="button" class="pill" data-chat>Chat with us</button></div></div></section>
+<section id="reviews"><div class="wrap">
+ <p class="kick">What customers say</p><h2 class="reveal">Rated 4.9 on Google.</h2>
+ <div class="rev">
+  <div class="rv reveal"><small>Sample review</small><p>"Placeholder: a customer's words about their wardrobe go here."</p><span>Customer name · to be added</span></div>
+  <div class="rv reveal"><small>Sample review</small><p>"Placeholder: a customer's words about their kitchen go here."</p><span>Customer name · to be added</span></div>
+  <div class="rv reveal"><small>Sample review</small><p>"Placeholder: a customer's words about delivery and fitting go here."</p><span>Customer name · to be added</span></div>
+ </div>
+ <p class="note" style="margin-top:18px">These are samples. The workshop chooses real reviews to show here.</p>
+</div></section>
+<section id="visit"><div class="wrap visit">
+ <div class="reveal"><h2>Come and see<br>the workshop.</h2><p class="lede" style="margin-top:20px">6 Ajibode St, Olowora, Isheri-Olowo-Ira, Magodo Phase I &amp; II, Lagos</p>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="pill solid" href="https://maps.google.com/?cid=3753274323547726178" target="_blank" rel="noopener">Get directions</a><a class="pill line" href="tel:08029578691">0802 957 8691</a></div></div> </div></section>
+<footer><div class="wrap"><p class="fine">Idealinno Furniture and Carpentry Work Ltd · Olowora, Magodo, Lagos<br>Sample design. Name, address, phone, hours and rating are from their Google Maps listing (26 Dec 2026); everything else is a placeholder for the owner to confirm.</p></div></footer>
+
+<a class="wa" href="https://wa.me/2348029578691" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const d=new Date().getDay();document.querySelectorAll('.hours li[data-d]').forEach(l=>{if(+l.dataset.d===d)l.classList.add('today')});
+document.querySelectorAll('a[href^="ASK:"]').forEach(a=>{const what=a.getAttribute('href').slice(4);a.href='https://wa.me/2348029578691?text='+encodeURIComponent(`Hello Idealinno, I'd like to ask about ${what}. What do you have, and what would it cost?`)});
+// range tabs
+const tabs=document.getElementById('tabs');tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('#grid .card').forEach(c=>c.hidden=!(b.dataset.k==='all'||c.dataset.k===b.dataset.k))});
+// hero: the film plays once, then settles on the close-up with the piece's name
+const stage=document.getElementById('stage'),v=document.getElementById('v'),film=document.getElementById('film'),alt=document.getElementById('alt');
+const ua=navigator.userAgent,safari=/Safari\//.test(ua)&&!/Chrome|Chromium|Android/.test(ua)||/iPhone|iPad/.test(ua);
+v.src=safari?'hero.mp4':'hero.webm';if(safari)document.body.classList.add('opaque');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const play=()=>{film.classList.remove('still');document.querySelectorAll('#thumbs button').forEach(b=>b.setAttribute('aria-pressed',false));v.play().catch(()=>{})};
+if(reduce){v.removeAttribute('autoplay');v.pause()} else play();
+document.getElementById('again').addEventListener('click',play);
+document.getElementById('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;v.pause();alt.src=b.dataset.src;film.classList.add('still');document.querySelectorAll('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+})();
+function waLink(num,msg){return 'https://wa.me/'+num+'?text='+encodeURIComponent(msg)}
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));g.dispatchEvent(new CustomEvent('pick',{detail:b.dataset.v}))}));
+</script>
+<script>
+const $=id=>document.getElementById(id),svg=$('wd');
+const fins={'Walnut':['#7a4e2c','#5c3a20','#efe3d1'],'Oak':['#c49a6c','#a87e52','#f3e9da'],'Matte white':['#eeebe5','#d8d3ca','#f6f4ef'],'Grey':['#8d8f90','#6f7173','#e6e6e4']};
+const R={w:[900,3600],h:[1800,2800]};
+const st={w:2400,h:2400,fin:'Walnut',n:4,nPicked:false};
+const cloth=['#3d5a80','#c9bfae','#7d2e2e','#2f4f3e','#d9c7a7','#1f2a36','#a65f3a','#efe9dd','#5b4b6b'];
+const autoN=w=>Math.min(6,Math.max(2,Math.round(w/600)));
+function draw(){const{w,h,n}=st;
+ const s=Math.min(520/3600,380/2800),pw=w*s,ph=h*s,x0=(640-pw)/2+10,y0=440-ph,ih=ph-6,dw=pw/n;
+ const[c1,c2,inner]=fins[st.fin],stroke=st.fin==='Matte white'?'#b9b2a6':'#2b1d12';
+ let g=`<rect x="${x0-6}" y="${y0-8}" width="${pw+12}" height="${ph+10}" rx="3" fill="${c2}"/><rect x="${x0}" y="${y0}" width="${pw}" height="${ih}" fill="${inner}"/>`;
+ const B=[];let r=n;while(r>0){B.push(Math.min(2,r));r-=2}
+ const T=B.length===1?['double']:B.map((_,i)=>['hang','shelf','double'][i%3]);
+ const hat=y0+ih*0.13;let bx=x0,ci=0;const drawerBay=Math.max(0,T.indexOf('shelf'));
+ g+=`<rect x="${x0}" y="${hat}" width="${pw}" height="3" fill="${c2}" opacity=".8"/>`;
+ B.forEach((k,i)=>{const bw=k*dw,t=T[i];let bottom=y0+ih;
+  if(i>0)g+=`<rect x="${bx-1.5}" y="${y0}" width="3" height="${ih}" fill="${c2}" opacity=".85"/>`;
+  if(i===drawerBay){const dh=Math.min(ih*0.13,180*s*1.15);for(let j=0;j<3;j++){const y=y0+ih-dh*(j+1);g+=`<rect x="${bx+4}" y="${y+1}" width="${bw-8}" height="${dh-2}" rx="1.5" fill="${c1}" stroke="${stroke}" stroke-opacity=".35"/><rect x="${bx+bw/2-10}" y="${y+dh/2-1.5}" width="20" height="3" rx="1.5" fill="${stroke}" opacity=".75"/>`}bottom=y0+ih-dh*3-4;g+=`<rect x="${bx}" y="${bottom}" width="${bw}" height="3" fill="${c2}" opacity=".8"/>`}
+  const rail=(y,len)=>{g+=`<rect x="${bx+5}" y="${y}" width="${bw-10}" height="2.5" rx="1" fill="#8a8f93"/>`;const m=Math.max(2,Math.floor((bw-16)/7.5));for(let j=0;j<m;j++){const cx=bx+9+j*((bw-18)/Math.max(1,m-1)),L=len*(.62+((j*37)%5)/12);const col=cloth[(ci++)%cloth.length];g+=`<path d="M${cx} ${y+2.5} v3" stroke="#8a8f93" stroke-width="1"/><path d="M${cx-1.5} ${y+5} h3 l3.5 5 v${L-5} h-10 v${-(L-5)}z" fill="${col}" stroke="rgba(0,0,0,.18)" stroke-width=".6"/>`}};
+  const shelves=(top,bot)=>{const gap=Math.max(26,330*s);for(let y=top+gap;y<bot-8;y+=gap){g+=`<rect x="${bx+2}" y="${y}" width="${bw-4}" height="2.5" fill="${c2}" opacity=".75"/>`;const m=Math.max(1,Math.floor((bw-10)/22));for(let j=0;j<m;j++){const col=cloth[(ci++)%cloth.length],sh=Math.min(gap-8,7+((j*13)%3)*3);g+=`<rect x="${bx+6+j*22}" y="${y-sh}" width="17" height="${sh}" rx="1.5" fill="${col}" opacity=".9"/>`}}};
+  if(t==='hang')rail(hat+10,(bottom-hat-24)*.92);
+  else if(t==='double'){const mid=hat+(bottom-hat)/2;rail(hat+10,(mid-hat-20)*.95);g+=`<rect x="${bx+2}" y="${mid}" width="${bw-4}" height="2.5" fill="${c2}" opacity=".6"/>`;rail(mid+10,(bottom-mid-22)*.95)}
+  else shelves(hat,bottom);
+  bx+=bw});
+ for(let i=1;i<n;i++){const x=x0+i*dw;g+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+ih}" stroke="${stroke}" stroke-opacity=".28" stroke-dasharray="3 4"/>`}
+ g+=`<g class="dim"><line x1="${x0-6}" y1="462" x2="${x0+pw+6}" y2="462"/><line x1="${x0-6}" y1="455" x2="${x0-6}" y2="469"/><line x1="${x0+pw+6}" y1="455" x2="${x0+pw+6}" y2="469"/><rect x="${x0+pw/2-30}" y="453" width="60" height="18" fill="#fff"/><text x="${x0+pw/2}" y="467" text-anchor="middle">${w}</text>
+ <line x1="${x0-26}" y1="${y0-8}" x2="${x0-26}" y2="434"/><line x1="${x0-33}" y1="${y0-8}" x2="${x0-19}" y2="${y0-8}"/><line x1="${x0-33}" y1="434" x2="${x0-19}" y2="434"/><text transform="translate(${x0-32} ${(y0+434)/2}) rotate(-90)" text-anchor="middle">${h}</text>
+ <text x="${x0}" y="${y0-18}" style="font-weight:500;fill:#6a5a4b">${n} doors · about ${Math.round(w/n)} mm each</text></g>
+ <line x1="40" y1="436" x2="620" y2="436" stroke="#b8a892" stroke-width="1.5"/>`;
+ svg.innerHTML=g;
+ const each=Math.round(w/n);$('dhint').textContent=each>650?`Doors that wide can sag. ${autoN(w)+1} doors would suit better.`:each<350?'Doors that narrow are fiddly. Fewer doors would be easier.':'';
+ $('send').href=waLink('2348029578691',`Hello Idealinno, I'd like a quote for a wardrobe about ${w} mm wide and ${h} mm high, with ${n} doors in a ${st.fin.toLowerCase()} finish. Can you send me a drawing?`);
+}
+[['w','wn'],['h','hn']].forEach(([k,id])=>{const box=$(id),sl=$(k);const[lo,hi]=R[k];
+ const apply=v=>{st[k]=v;box.value=v;sl.value=v;if(k==='w'&&!st.nPicked){st.n=autoN(v);syncN()}draw()};
+ box.addEventListener('input',()=>{const v=Math.round(+box.value);if(box.value!==''&&v>=lo&&v<=hi){$('szw').textContent='';sl.value=v;st[k]=v;if(k==='w'&&!st.nPicked){st.n=autoN(v);syncN()}draw()}});
+ const commit=()=>{let v=Math.round(+box.value);if(!box.value||isNaN(v))v=st[k];const c=Math.min(hi,Math.max(lo,v));$('szw').textContent=c!==v?`We can show ${lo} to ${hi} mm here. Ask us on WhatsApp for anything else.`:'';apply(c)};
+ box.addEventListener('change',commit);box.addEventListener('keydown',e=>{if(e.key==='Enter'){commit();box.blur()}});
+ sl.addEventListener('input',()=>{$('szw').textContent='';apply(+sl.value)})});
+function syncN(){document.querySelectorAll('#dcount button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st.n))}
+$('dcount').addEventListener('pick',e=>{st.n=+e.detail;st.nPicked=true;draw()});
+$('fin').addEventListener('pick',e=>{st.fin=e.detail;draw()});
+syncN();draw();
+
+</script>
+<style>
+.pstack{position:relative;height:clamp(300px,44vw,440px);margin:34px auto 0;max-width:980px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pstack figure{position:absolute;left:50%;top:50%;width:clamp(150px,30vw,300px);margin:0;padding:10px 10px 40px;background:#fbf8f3;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 34px rgba(20,12,6,.22);transform:translate(-50%,-50%) translate(var(--x0),var(--y0)) rotate(var(--r0));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pstack.fan figure{transform:translate(-50%,-50%) translate(var(--x1),var(--y1)) rotate(var(--r1))}
+.pstack figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px}
+.pstack figcaption{position:absolute;left:12px;right:12px;bottom:12px;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a6a5e;display:flex;justify-content:space-between;gap:8px}
+.pstack figcaption b{font-weight:700;color:#b04a2e}
+.pstack .open{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);z-index:20;font:600 14px/1 system-ui,sans-serif;border:0;border-radius:999px;padding:12px 18px;background:#1b1511;color:#fff;cursor:pointer;min-height:44px}
+.viewer{position:fixed;inset:0;z-index:100;background:rgba(10,8,6,.97);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s}
+.viewer.on{opacity:1;pointer-events:auto}
+.viewer .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.viewer .track::-webkit-scrollbar{display:none}
+.viewer .slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:64px 16px 24px;position:relative}
+.viewer .slide img{max-width:min(calc(100vw - 32px),980px);max-height:78vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.viewer .slide span{position:absolute;left:50%;top:calc(50% - min(39vh,45vw));transform:translate(-50%,-150%);font:600 11px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#fbf8f3;color:#b04a2e;padding:8px 12px;border-radius:999px}
+.viewer .bar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff;font:500 14px system-ui,sans-serif}
+.viewer button{border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:600 14px system-ui,sans-serif;min-width:44px;min-height:44px;padding:0 16px;cursor:pointer}
+.viewer .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:22px}
+.viewer .prev{left:14px}.viewer .next{right:14px}
+@media (max-width:700px){.viewer .nav{display:none}.pstack figure{width:46vw;padding:7px 7px 30px}.pstack figcaption{font-size:9px;bottom:9px}}
+.gwrap{padding-bottom:clamp(70px,9vw,110px)!important}
+@media (prefers-reduced-motion:reduce){.pstack figure{transition:none}}
+</style>
+<script>
+window.PhotoStack = function (stack) {
+  const figs = [...stack.querySelectorAll('figure')], n = figs.length, wide = () => stack.clientWidth;
+  const lay = () => {
+    const W = wide(), cw = figs[0].offsetWidth, step = Math.min(190, Math.max(18, (W - cw - 24) / Math.max(1, n - 1)));
+    figs.forEach((f, i) => {
+      const c = i - (n - 1) / 2, seed = Math.sin(i * 12.9) * 0.5;
+      f.style.setProperty('--x0', (c * 14) + 'px'); f.style.setProperty('--y0', (Math.abs(c) * 4) + 'px'); f.style.setProperty('--r0', (c * 3.5 + seed * 3) + 'deg');
+      f.style.setProperty('--x1', (c * step) + 'px'); f.style.setProperty('--y1', (Math.abs(c) * 10 - 6) + 'px'); f.style.setProperty('--r1', (c * 5 + seed * 2) + 'deg');
+      f.style.zIndex = n - Math.round(Math.abs(c) * 2);
+    });
+  };
+  lay(); addEventListener('resize', lay);
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => stack.classList.add('fan'), 250); o.disconnect(); } }), { threshold: 0.45 }).observe(stack);
+  // full viewer, swipe left and right
+  const v = document.createElement('div'); v.className = 'viewer'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Photo viewer');
+  v.innerHTML = '<div class="track"></div><div class="bar"><span class="ct"></span><button type="button" class="x">Close</button></div><button type="button" class="nav prev" aria-label="Previous">‹</button><button type="button" class="nav next" aria-label="Next">›</button>';
+  const tr = v.querySelector('.track');
+  figs.forEach(f => { const s = document.createElement('div'); s.className = 'slide'; const im = f.querySelector('img').cloneNode(); im.loading = 'eager'; s.append(im); const t = document.createElement('span'); t.textContent = 'Your photo here'; s.append(t); tr.append(s); });
+  document.body.append(v);
+  const cur = () => Math.round(tr.scrollLeft / tr.clientWidth), ct = v.querySelector('.ct');
+  const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * tr.clientWidth, behavior: 'smooth' });
+  tr.addEventListener('scroll', () => { ct.textContent = (cur() + 1) + ' of ' + n; });
+  const open = i => { v.classList.add('on'); document.body.style.overflow = 'hidden'; tr.scrollLeft = i * tr.clientWidth; ct.textContent = (i + 1) + ' of ' + n; v.querySelector('.x').focus(); };
+  const close = () => { v.classList.remove('on'); document.body.style.overflow = ''; };
+  figs.forEach((f, i) => f.addEventListener('click', e => { e.stopPropagation(); open(i); }));
+  stack.addEventListener('click', () => open(0));
+  const ob = stack.querySelector('.open'); if (ob) ob.addEventListener('click', e => { e.stopPropagation(); open(0); });
+  v.querySelector('.x').addEventListener('click', close); v.querySelector('.prev').addEventListener('click', () => go(cur() - 1)); v.querySelector('.next').addEventListener('click', () => go(cur() + 1));
+  addEventListener('keydown', e => { if (!v.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(cur() + 1); if (e.key === 'ArrowLeft') go(cur() - 1); });
+};
+document.querySelectorAll('.pstack').forEach(s => PhotoStack(s));
+</script>
+
+<script>
+document.querySelectorAll('.dd>button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const d = b.parentElement, o = !d.classList.contains('open'); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }));
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')); });
+addEventListener('scroll', () => document.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')), { passive: true });
+const bgr = document.querySelector('.burger'), mnv = document.getElementById('mnav');
+bgr.addEventListener('click', () => { const o = mnv.hidden; mnv.hidden = !o; bgr.setAttribute('aria-expanded', o); });
+mnv.addEventListener('click', e => { if (e.target.closest('a')) { mnv.hidden = true; bgr.setAttribute('aria-expanded', false); } });
+// a menu item that names an option picks it on the page, then scrolls there
+document.querySelectorAll('a[data-pick]').forEach(l => l.addEventListener('click', () => { const t = document.querySelector(l.dataset.pick); if (t) setTimeout(() => t.click(), 50); document.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')); }));
+</script>
+<script>(()=>{const f=document.querySelector('#custom details.fold summary span');const u=()=>{const d=document.querySelector('#dcount [aria-pressed=true]'),w=document.querySelector('#fin [aria-pressed=true]');f.textContent=(d?d.dataset.v:'')+' doors · '+(w?w.dataset.v:'')};document.querySelectorAll('#dcount,#fin').forEach(x=>x.addEventListener('click',()=>setTimeout(u,0)));})();</script>
+<script>window.CHAT={hours:{1:[7.5,18.5],2:[7.5,18.5],3:[7.5,18],4:[9.5,18.5],5:[8,18.5],6:[8.5,18]},lead:1,span:60,parts:[['Morning',0,12,'in the morning'],['Afternoon',12,16,'in the afternoon'],['Evening',16,24,'in the evening']],name:'Idealinno',wa:'2348029578691',accent:'#5e3b22',accentInk:'#f6f2ec',bg:'#f8f5f0',ink:'#1b1511',bubble:'#ebe4da',line:'#d5cabd',font:"'Archivo',system-ui,sans-serif",hello:'Hello, welcome to Idealinno.',q1:'What would you like made?',choices:['Wardrobe','Kitchen cabinets','TV wall unit','Shelving','Flooring','Something else'],q2:'Which day suits a measuring visit?',q3:'What time of day?',callQ:'Which day should the workshop call you?',msg:(w,d,t)=>`Hello Idealinno, I'd like ${w==='Something else'?'something made':'a '+w.toLowerCase()}. Could you come and measure on ${d}, ${t}?`,callMsg:(d,t)=>`Hello Idealinno, could you call me on ${d}, ${t}, about some furniture?`};</script><script src="chat.js"></script>
+</body></html>

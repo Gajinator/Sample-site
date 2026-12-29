@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>G-throne Hotel - sample design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f1;--alt:#f4f2ef;--ink:#141414;--soft:#6e6a66;--acc:#8a6a3c;--line:#e7e3de;--sans:'Archivo',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.sample{font:12px/1.45 system-ui,sans-serif;background:#111;color:#cfcfcf;padding:7px 16px;text-align:center}.sample strong{color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:800 16px var(--sans);letter-spacing:.14em;text-decoration:none}
+.links{display:flex;gap:30px;font-size:14px}.links a{text-decoration:none;color:var(--soft)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:15px 28px;font:600 16px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;min-height:48px}
+.pill.solid{background:var(--ink);color:#fff}
+nav .pill{padding:10px 18px;min-height:38px;font-size:14px}
+h2{font:500 clamp(34px,4.6vw,60px)/1.02 var(--sans);letter-spacing:-.035em;margin:0}
+h3{font:600 20px/1.2 var(--sans);margin:0}
+p{margin:0}
+section{padding:clamp(80px,12vw,160px) 0}
+.kick{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
+/* hero: tall film, the name big at the bottom left */
+.hero{position:relative;display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(24px,4vw,64px);align-items:end;padding:10px 28px 0;max-width:1240px;margin:0 auto}
+.film{position:relative;aspect-ratio:9/16;max-height:86svh;border-radius:22px;overflow:hidden;background:#050505;justify-self:end;width:100%}
+.film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.film{background:radial-gradient(70% 45% at 50% 70%,#2a1d10 0%,#0b0907 55%,#050505 100%)}
+.film .cap{position:absolute;left:18px;bottom:18px;right:18px;color:#fff;font:500 15px/1.3 var(--sans);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.film .cap b{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.side{padding-bottom:12px}
+.side .lede{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:24em}
+.side .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.side .rate{margin-top:18px;font-size:14px;color:var(--soft)}
+.mark{font:800 clamp(64px,9.6vw,168px)/.84 var(--sans);letter-spacing:-.055em;margin:0 0 28px -.04em;white-space:nowrap}
+/* rooms slider */
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 0 10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(78vw,460px);scroll-snap-align:start}
+.slide .ph{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--alt);position:relative}
+.slide .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .ph em{position:absolute;left:14px;top:14px;font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.9);padding:8px 10px;border-radius:999px}
+.slide h3{margin-top:16px}.slide p{color:var(--soft);font-size:15px;margin-top:4px}
+.slide .rt{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.slide .rt b{font:600 18px var(--sans)}.slide .rt small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.slide .rt a{font-weight:600;font-size:15px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fdfaf5;font-size:20px;cursor:pointer}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px}
+/* booking */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.room{text-align:left;padding:18px;border-radius:16px;border:1px solid var(--line);background:#fdfaf5;color:var(--ink);cursor:pointer;font:inherit}
+.room b{display:block;font-weight:600}.room span{font-size:14px;color:var(--soft)}
+.room[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.room[aria-pressed=true] span{color:#c9c4be}
+.form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.form label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.form input,.form select{width:100%;font:500 17px var(--sans);padding:14px;border-radius:12px;border:1px solid var(--line);background:#fdfaf5;color:var(--ink)}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px;padding:18px 18px 18px 24px;border-radius:20px;background:var(--alt)}
+.sum b{font-size:22px;margin-right:6px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.rv{border-radius:20px;padding:26px;background:var(--alt);display:flex;flex-direction:column;gap:14px}
+.rv small{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.rv p{font-size:19px;line-height:1.4}.rv span{margin-top:auto;font-size:14px;color:var(--soft)}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.foot{white-space:nowrap;font:800 clamp(60px,17vw,300px)/.8 var(--sans);letter-spacing:-.06em;text-align:center;margin:40px 0 0;color:var(--ink)}
+footer{padding:36px 0 110px;font-size:13px;color:var(--soft)}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;justify-content:center;width:56px;height:56px;background:#1fa855;color:#fff;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.wa svg{width:26px;height:26px}
+@media (max-width:860px){
+ .links{display:none}.rooms,.form,.rev,.visit{grid-template-columns:1fr}
+ .hero{display:block;padding:0}
+ .film{border-radius:0;max-height:none;height:calc(100svh - 64px);aspect-ratio:auto}
+ .film .cap{top:18px;bottom:auto}
+ .side{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px 26px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+ .side .lede,.side .rate{color:#eee}.side .pill.solid{background:#fdfaf5;color:#111}
+ .mark{font-size:19vw;margin-bottom:16px;color:#fff}
+ .arrows{display:none}}
+
+.links{align-items:center}.dd{position:relative}.dd>button{font:inherit;font-size:14px;color:inherit;background:none;border:0;cursor:pointer;padding:6px 0;opacity:.85}.dd i{font-style:normal;font-size:10px;margin-left:3px}
+.dd .menu{position:absolute;top:100%;left:-14px;min-width:230px;background:#fdfaf5;border-radius:14px;padding:8px;box-shadow:0 18px 40px -14px rgba(0,0,0,.35);display:none;z-index:40}
+@media(hover:hover){.dd:hover .menu{display:block}}.dd.open .menu{display:block}
+.dd .menu a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#1b1511}.dd .menu a:hover{background:rgba(0,0,0,.05)}
+.burger{display:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.06);cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center;margin-left:10px}.burger span{display:block;width:16px;height:2px;background:#1b1511;border-radius:2px}
+.mnav{background:#fdfaf5;color:#1b1511;max-height:calc(100svh - 60px);overflow:auto;padding:8px 0 18px;position:relative;z-index:40}.mnav .wrap{display:block;height:auto}
+.mnav a:not(.pill),.mnav summary{display:block;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.08);text-decoration:none;font-size:16px;cursor:pointer;color:#1b1511}.mnav details a{padding-left:18px;font-size:15px;opacity:.75}.mnav .pill{margin-top:14px;display:flex}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;font-size:14px;margin-bottom:26px}.fcols b{display:block;margin-bottom:8px;color:#1b1511}.fcols a,.fcols span{display:block;padding:4px 0;text-decoration:none;color:inherit}.fcols p{margin:0}.fcols .fb{font-size:18px}
+.fine{font-size:12px;margin:0;opacity:.85}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:40px}.dl ul{list-style:none;margin:18px 0 0;padding:0}.dl li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)}.dl li span:last-child{color:#7a6e64;text-align:right}.dl .tag{font-size:12px;color:#7a6e64;margin-top:12px}
+@media(max-width:860px){.burger{display:flex}.fcols,.dl{grid-template-columns:1fr}}
+
+/* full-bleed hero on every screen: the card fills the top of the page and the menu sits over it */
+nav{position:absolute;left:0;right:0;z-index:30;color:#fff;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+nav .brand,nav .links a,nav .dd>button{color:#fff}nav .pill.solid{background:#fdfaf5;color:#111}nav .burger{background:rgba(255,255,255,.16)}nav .burger span{background:#fdfaf5}
+.hero{display:block;padding:0;max-width:none;margin:0}
+.film{border-radius:0;max-height:none;height:100svh;min-height:560px;aspect-ratio:auto;width:100%;justify-self:auto}
+.film .cap{top:88px;bottom:auto;left:28px}
+.side{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 max(28px,calc((100vw - 1240px)/2)) 40px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.side *{pointer-events:auto}.side .lede,.side .rate{color:#eee}.side .pill.solid{background:#fdfaf5;color:#111}
+.mark{color:#fff}
+@media (max-width:860px){.film{height:100svh}.film .cap{top:76px;left:20px}.side{padding:0 20px 26px}}
+details.fold{border:1.5px solid var(--line);border-radius:14px;padding:0 14px;margin:12px 0}details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-weight:600;min-height:44px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary span{font-weight:400;opacity:.75;text-align:right}details.fold>summary::after{content:"▾";transition:transform .2s}details.fold[open]>summary::after{transform:rotate(180deg)}details.fold[open]{padding-bottom:14px}.talk{text-align:center;max-width:640px}.talk p{opacity:.8}.talk .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.talk .acts>*{font:inherit;cursor:pointer}.tod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dpick{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.dpick label,.tsel{display:grid;gap:4px;font-size:13px;opacity:.9}.dpick select,.tsel select{font:inherit;font-size:15px;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;min-height:46px;width:100%}.dpick option,.tsel option{color:#111;background:#fff}.fold .form{grid-template-columns:1fr!important}.tsel{margin-top:10px}.visit{grid-template-columns:1fr!important}</style><script src="pick.js"></script>
+</head><body>
+<div class="sample" role="note"><strong>Sample design.</strong> Not G-throne Hotel's official website.</div>
+<nav><div class="wrap"><a class="brand" href="#">G-THRONE</a><div class="links"><div class="dd"><button type="button" aria-expanded="false">Rooms <i aria-hidden="true">▾</i></button><div class="menu"><a href="#book" data-pick=".room[data-v=\"Standard room\"]">Standard room</a><a href="#book" data-pick=".room[data-v=\"Deluxe room\"]">Deluxe room</a><a href="#book" data-pick=".room[data-v=\"Suite\"]">Suite</a></div></div><a href="#details">Book a call</a><a href="#visit">Find us</a></div><a class="pill solid" href="#rooms-list">Choose a room</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button></div><div class="mnav" id="mnav" hidden><div class="wrap"><details><summary>Rooms</summary><a href="#book" data-pick=".room[data-v=\"Standard room\"]">Standard room</a><a href="#book" data-pick=".room[data-v=\"Deluxe room\"]">Deluxe room</a><a href="#book" data-pick=".room[data-v=\"Suite\"]">Suite</a></details><a href="#details">Book a call</a><a href="#visit">Find us</a><a class="pill solid" href="tel:08167782589">Call 0816 778 2589</a></div></div></nav>
+<header class="hero" id="show">
+ <div class="side">
+  <h1 class="mark">G-THRONE</h1>
+  <p class="lede">Hotel and suites on Kpakani Street, Rumuigbo, Port Harcourt. Open day and night.</p>
+  <div class="cta"><a class="pill solid" href="#rooms-list">Choose a room</a></div>
+  <p class="rate">★ 4.3 · 639 Google reviews</p>
+ </div>
+ <div class="film"><canvas id="cv" role="img" aria-label="A black G-throne room key card with a gold crown, turning slowly under a spotlight"></canvas>
+  <p class="cap" aria-live="polite"><b id="capn">Your key</b><span id="capt">Kept at the front desk for you</span></p></div>
+</header>
+
+<section id="rooms-list"><div class="wrap">
+ <div class="head"><div><p class="kick">Rooms</p><h2>Choose a room.</h2></div><div class="arrows"><button type="button" id="pv" aria-label="Previous room">‹</button><button type="button" id="nx" aria-label="Next room">›</button></div></div>
+ <div class="rail" id="rail">
+  <article class="slide"><div class="ph"><img src="r1.webp" alt="Sample room: king bed with lamps" loading="lazy"><em>Sample room</em></div><h3>Standard room</h3><p>For one or two, work trips and short stays.</p><div class="rt"><span></span><a href="#book" data-r="Standard room">Book →</a></div></article>
+  <article class="slide"><div class="ph"><img src="r2.webp" alt="Sample room: bed and window" loading="lazy"><em>Sample room</em></div><h3>Deluxe room</h3><p>More space and a sitting corner.</p><div class="rt"><span></span><a href="#book" data-r="Deluxe room">Book →</a></div></article>
+  <article class="slide"><div class="ph"><img src="r3.webp" alt="Sample room: the bed from the side" loading="lazy"><em>Sample room</em></div><h3>Suite</h3><p>A separate lounge for families and hosts.</p><div class="rt"><span></span><a href="#book" data-r="Suite">Book →</a></div></article>
+  <article class="slide"><div class="ph"><img src="r4.webp" alt="Sample: the front desk" loading="lazy"><em>Sample view</em></div><h3>Front desk</h3><p>Open 24 hours, every day.</p><div class="rt"><span>Check-out 11:00 AM</span><a href="#book">Book →</a></div></article>
+ </div>
+ <p class="note">Rooms are samples. The hotel confirms its room types.</p>
+</div></section>
+
+<section class="book" id="book" style="padding-top:0"><div class="wrap">
+ <p class="kick">Book</p><h2>Check your dates.</h2>
+ <div class="rooms" id="rooms">
+  <button class="room" data-v="Standard room" aria-pressed="true"><b>Standard room</b><span>For one or two.</span></button>
+  <button class="room" data-v="Deluxe room" aria-pressed="false"><b>Deluxe room</b><span>More space.</span></button>
+  <button class="room" data-v="Suite" aria-pressed="false"><b>Suite</b><span>A separate lounge.</span></button>
+ </div>
+ <details class="fold"><summary>Dates and guests <span id="fs"></span></summary><div class="form">
+  <div><label for="ci">Check in</label><input id="ci" type="hidden"><div class="dpick" id="dpci"></div></div>
+  <div><label for="co">Check out</label><input id="co" type="hidden"><div class="dpick" id="dpco"></div></div>
+  <div><label for="gu">Guests</label><select id="gu"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+ </div></details> <div class="sum"><p><b id="nn">1</b><span id="sm">night, standard room for 2</span></p><a class="pill solid" id="send" href="#" target="_blank" rel="noopener">Ask the front desk on WhatsApp</a></div>
+ <p class="note">The front desk replies with the rate and confirms the booking.</p>
+</div></section>
+
+<section id="details"><div class="wrap talk"><h2>Rates, on a call.</h2><p>The front desk gives the rate for your dates and room. Book a call or chat with us.</p><div class="acts"><button type="button" class="pill solid" data-chat="call">Book a call</button><button type="button" class="pill" data-chat>Chat with us</button></div></div></section>
+<section id="reviews" style="padding-top:0"><div class="wrap">
+ <p class="kick">Guests</p><h2>Rated 4.3 on Google.</h2>
+ <div class="rev">
+  <div class="rv"><small>Sample review</small><p>"Placeholder: a guest's words about their stay go here."</p><span>Guest name · to be added</span></div>
+  <div class="rv"><small>Sample review</small><p>"Placeholder: a guest's words about the staff go here."</p><span>Guest name · to be added</span></div>
+  <div class="rv"><small>Sample review</small><p>"Placeholder: a guest's words about the room go here."</p><span>Guest name · to be added</span></div>
+ </div>
+ <p class="note">These are samples. The hotel chooses real reviews to show here.</p>
+</div></section>
+<section id="visit"><div class="wrap visit">
+ <div><h2>Find us in Rumuigbo.</h2><p style="margin-top:16px">53 Kpakani Street, off Obiwali Road, Rumuigbo, Port Harcourt, Rivers</p>
+ <div class="cta" style="justify-content:flex-start"><a class="pill solid" href="https://maps.google.com/?cid=15720572941364842053" target="_blank" rel="noopener">Get directions</a><a class="pill ghost" href="tel:08167782589">0816 778 2589</a><p style="margin-top:14px"><b>Open 24 hours.</b></p></div></div> </div></section>
+<footer><div class="wrap"><p class="fine">G-throne Hotel and Suites · Rumuigbo, Port Harcourt<br>Sample design. Name, address, phone, hours and rating are from their Google Maps listing (26 Dec 2026); everything else is a placeholder for the owner to confirm.</p></div></footer>
+<p class="foot" aria-hidden="true">G-THRONE</p>
+<a class="wa" href="https://wa.me/2348167782589" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// the key card is a model made in Blender (card.glb); the phone draws it live, so it stays sharp at any screen size
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+const cv = document.getElementById('cv'), film = cv.parentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let R;
+try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { R = null; }
+if (R) {
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5));
+  R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.AgXToneMapping; R.toneMappingExposure = 1.15;
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.4;
+  const cam = new THREE.PerspectiveCamera(26, 9 / 16, 0.1, 50);
+  const spot = new THREE.SpotLight('#fff1dc', 34, 9, 0.36, 0.7, 1.4); spot.position.set(0, 3.4, 0.7); spot.target.position.set(0, -0.2, 0);
+  spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.radius = 6; spot.shadow.bias = -0.0004; scene.add(spot, spot.target);
+  const rim = new THREE.DirectionalLight('#ffcf8a', 1.6); rim.position.set(1.6, 1.4, -1.5); scene.add(rim);
+  const fill = new THREE.DirectionalLight('#ffe2bc', 0.5); fill.position.set(-1.8, 0.6, 2.2); scene.add(fill);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.MeshLambertMaterial({ color: '#0a0806' }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.72; floor.receiveShadow = true; scene.add(floor);
+  const holder = new THREE.Group(); scene.add(holder); let baseX = 0;
+  let card = null;
+  import('./card.js').then(m => { const bin = Uint8Array.from(atob(m.default), c => c.charCodeAt(0)); new GLTFLoader().parse(bin.buffer, '', g => {
+    card = g.scene; card.traverse(o => { if (o.isMesh) { o.castShadow = true; if (o.name === 'crown') { o.material = o.material.clone(); o.material.side = THREE.DoubleSide; o.userData.crown = true; } if (o.material) { const m = o.material; if (m.metalness > 0.5) { m.roughness = o.userData.crown ? 0.5 : 0.34; m.color.set('#c9963f'); m.envMapIntensity = 0.9; } else { m.envMapIntensity = 0.6; } } } });
+    const box = new THREE.Box3().setFromObject(card), c = box.getCenter(new THREE.Vector3()); card.position.sub(c);
+    holder.add(card); film.classList.add('live'); size(); if (reduce) draw(1.1);
+  }); }).catch(() => {});
+  function size() {
+    const w = film.clientWidth, h = film.clientHeight; if (!w || !h) return;
+    R.setSize(w, h, false); cam.aspect = w / h;
+    const fitW = 1.25 / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect); // keep the card about 70% of the width
+    const dist = Math.max(3.2, fitW); cam.position.set(0, 0.32, dist); cam.lookAt(0, -0.22, 0); cam.updateProjectionMatrix();
+    baseX = cam.aspect > 1.1 ? Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * dist * cam.aspect * 0.42 : 0;
+  }
+  function draw(a) {
+    holder.rotation.set(THREE.MathUtils.degToRad(6) * Math.sin(a), a, THREE.MathUtils.degToRad(-5));
+    holder.position.y = 0.04 * Math.sin(2 * a); holder.position.x = baseX;
+    R.render(scene, cam);
+  }
+  addEventListener('resize', size); new ResizeObserver(size).observe(film);
+  let on = true, t0 = performance.now();
+  new IntersectionObserver(es => es.forEach(e => on = e.isIntersecting)).observe(film);
+  const loop = now => { requestAnimationFrame(loop); if (!card || !on || reduce) return; draw(((now - t0) / 1000) * (2 * Math.PI / 7)); };
+  requestAnimationFrame(loop);
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const wa = (n, m) => 'https://wa.me/' + n + '?text=' + encodeURIComponent(m);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rail = $('rail'), stepW = () => rail.querySelector('.slide').offsetWidth + 20;
+$('pv').addEventListener('click', () => rail.scrollBy({ left: -stepW(), behavior: 'smooth' })); $('nx').addEventListener('click', () => rail.scrollBy({ left: stepW(), behavior: 'smooth' }));
+document.querySelectorAll('[data-r]').forEach(a => a.addEventListener('click', () => { const b = [...document.querySelectorAll('.room')].find(x => x.dataset.v === a.dataset.r); if (b) b.click(); }));
+// booking
+let room = 'Standard room';
+const ci = $('ci'), co = $('co'), gu = $('gu');
+const iso = d => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 6e4); return z.toISOString().slice(0, 10); };
+const today = new Date(), tom = new Date(today); tom.setDate(today.getDate() + 1);
+ci.min = ci.value = iso(today); co.value = co.min = iso(tom);
+function upd() {
+  const a = new Date(ci.value + 'T12:00'), b = new Date(co.value + 'T12:00');
+  let n = Math.round((b - a) / 864e5); if (!(n > 0)) { const nb = new Date(a); nb.setDate(nb.getDate() + 1); co.value = iso(nb); n = 1; }
+  co.min = iso(new Date(a.getTime() + 864e5));
+  const g = +gu.value, f = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  $('nn').textContent = n; $('sm').textContent = `${n === 1 ? 'night' : 'nights'}, ${room.toLowerCase()} for ${g}`;
+  $('send').href = wa('2348167782589', `Hello G-throne Hotel, is a ${room.toLowerCase()} free for ${g} guest${g > 1 ? 's' : ''} from ${f(ci.value)} to ${f(co.value)} (${n} night${n > 1 ? 's' : ''})? Please share the rate.`);
+}
+$('rooms').addEventListener('click', e => { const b = e.target.closest('.room'); if (!b) return; document.querySelectorAll('.room').forEach(x => x.setAttribute('aria-pressed', x === b)); room = b.dataset.v; upd(); });
+[ci, co, gu].forEach(el => el.addEventListener('change', upd)); upd();
+}
+</script>
+<script>
+document.querySelectorAll('.dd>button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const d = b.parentElement, o = !d.classList.contains('open'); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }));
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')); });
+addEventListener('scroll', () => document.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')), { passive: true });
+const bgr = document.querySelector('.burger'), mnv = document.getElementById('mnav');
+bgr.addEventListener('click', () => { const o = mnv.hidden; mnv.hidden = !o; bgr.setAttribute('aria-expanded', o); });
+mnv.addEventListener('click', e => { if (e.target.closest('a')) { mnv.hidden = true; bgr.setAttribute('aria-expanded', false); } });
+// a menu item that names an option picks it on the page, then scrolls there
+document.querySelectorAll('a[data-pick]').forEach(l => l.addEventListener('click', () => { const t = document.querySelector(l.dataset.pick); if (t) setTimeout(() => t.click(), 50); document.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')); }));
+</script>
+<script>(()=>{const a=document.getElementById('ci'),b=document.getElementById('co'),g=document.getElementById('gu'),f=document.getElementById('fs');const fm=v=>v?new Date(v).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';const u=()=>{f.textContent=fm(a.value)+(b.value?' to '+fm(b.value):'')+' · '+g.value+(g.value==='1'?' guest':' guests')};['input','change'].forEach(e=>[a,b,g].forEach(x=>x.addEventListener(e,u)));setTimeout(u,50);})();</script>
+<script>(()=>{const ci=document.getElementById('ci'),co=document.getElementById('co');const nx=()=>new Date(DPick.parse(ci.value).getTime()+864e5);let cp;DPick.bind(document.getElementById('dpci'),ci,{span:180});cp=DPick.bind(document.getElementById('dpco'),co,{from:nx(),len:30});ci.addEventListener('change',()=>cp&&cp.refresh({from:nx()}));})();</script><script>window.CHAT={hours:{0:[0,24],1:[0,24],2:[0,24],3:[0,24],4:[0,24],5:[0,24],6:[0,24]},span:180,parts:[['Morning',6,12,'in the morning'],['Afternoon',12,16,'in the afternoon'],['Evening',16,21,'in the evening'],['Night',21,24,'at night']],name:'G-throne Hotel',wa:'2348167782589',accent:'#141414',accentInk:'#faf7f1',bg:'#fdfaf5',ink:'#141414',bubble:'#f1ece4',line:'#d9d3ca',font:"'Archivo',system-ui,sans-serif",hello:'Hello, welcome to G-throne Hotel.',q1:'Which room would you like?',choices:['Standard room','Deluxe room','Suite'],q2:'Which day do you arrive?',q3:'What time will you get here?',callQ:'Which day should the front desk call you?',msg:(w,d,t)=>`Hello G-throne Hotel, is a ${w.toLowerCase()} free from ${d}? I'll arrive ${t}. Please share the rate.`,callMsg:(d,t)=>`Hello G-throne Hotel, could you call me on ${d}, ${t}, about a room?`};</script><script src="chat.js"></script>
+</body></html>

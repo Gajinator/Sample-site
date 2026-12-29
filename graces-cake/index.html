@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Grace's Cake - sample design</title><meta name="claude:search" content="A sample website for a cake shop in Aguda, Ikeja. A rendered chocolate drip cake on a marble stand plays by itself under the shop's name, then a slice slides out to show its layers. Below it a 3D cake builder shows your message piped on top in the lettering and icing colour you pick, and sends the order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Great+Vibes&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f1e6da;--paper:#f8f1e9;--choc:#2b160d;--cocoa:#4a2a1a;--soft:#7a6253;--gold:#b8873e;--line:#e2d3c3;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--cream)}
+body{margin:0;color:var(--choc);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sample{font:12px/1.45 system-ui,sans-serif;background:var(--choc);color:#d9c6b6;padding:7px 16px;text-align:center}.sample strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--cream) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font:700 20px var(--serif);text-decoration:none}
+.links{display:flex;gap:26px;font-size:14px}.links a{text-decoration:none;color:var(--soft)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 24px;font:700 16px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;min-height:48px}
+nav .pill{padding:9px 18px;min-height:38px;font-size:14px}
+.solid{background:var(--choc);color:#fff3e6}.line{background:transparent;color:var(--choc);box-shadow:inset 0 0 0 1.5px var(--line)}
+/* hero */
+.hero{position:relative;text-align:center;padding-bottom:40px}
+.stage{position:relative;height:min(86svh,860px);min-height:520px;overflow:hidden}
+.name{position:absolute;left:0;right:0;top:5%;margin:0;font:900 clamp(64px,13.5vw,210px)/.86 var(--serif);letter-spacing:-.02em;color:var(--cocoa);z-index:0}
+.name em{display:block;font:400 clamp(30px,5vw,72px)/1 'Great Vibes',cursive;color:var(--gold);margin-top:.12em;letter-spacing:0}
+.film{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:88%;aspect-ratio:1;z-index:1;pointer-events:none}
+.film video,.film img{width:100%;height:100%;display:block}
+.film{-webkit-mask-image:radial-gradient(ellipse 53% 53% at 50% 50%,#000 84%,transparent 100%);mask-image:radial-gradient(ellipse 53% 53% at 50% 50%,#000 84%,transparent 100%)}
+.opaque .film{height:62%}.opaque .name{top:3%}
+.ctl{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;gap:8px}
+.ctl button{font:600 13px var(--sans);color:var(--cocoa);background:rgba(255,250,243,.72);backdrop-filter:blur(12px);border:0;border-radius:999px;padding:10px 14px;min-height:40px;cursor:pointer}
+.cap{position:absolute;left:16px;bottom:16px;z-index:3;font-size:14px;color:var(--soft);background:rgba(255,250,243,.72);backdrop-filter:blur(12px);padding:10px 14px;border-radius:999px}
+.pill.big{font-size:18px;padding:16px 34px}.or{margin:14px 0 0;font-size:15px}.or a{color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+.lede{color:var(--soft);max-width:30em;margin:22px auto 0;font-size:clamp(17px,1.6vw,20px)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.rate{margin-top:16px;font-size:14px;color:var(--soft)}
+.fine{font-size:12px;color:#9a8474;margin-top:6px}
+/* builder */
+section{padding:clamp(60px,9vw,110px) 0}
+h2{font:700 clamp(32px,4.6vw,54px)/1.05 var(--serif);margin:0 0 10px}
+.sub{color:var(--soft);margin:0 0 30px}
+.build{background:var(--choc);color:#f6ece2}.build .sub{color:#c8b3a2}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.cview{position:relative;border-radius:28px;background:radial-gradient(90% 80% at 50% 40%,#fbf3ea,#e9d9c8);min-height:440px;overflow:hidden}
+.cview canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.cview .hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:#8a7262}
+.panel{display:grid;gap:18px;align-content:start}
+.lab{display:block;font:700 13px var(--sans);color:#d9c1ac;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15px var(--sans);color:#f6ece2;background:transparent;border:0;border-radius:999px;padding:10px 15px;min-height:44px;cursor:pointer;box-shadow:inset 0 0 0 1.5px #5a3a28}
+.chips button[aria-pressed=true]{background:#f6ece2;color:var(--choc);box-shadow:none}
+.sw{display:flex;gap:10px}.sw button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.15)}
+.sw button[aria-pressed=true]{outline:3px solid #f6ece2;outline-offset:3px}
+input{width:100%;font:16px var(--sans);padding:13px 14px;border-radius:12px;border:1.5px solid #5a3a28;background:#3a2014;color:#fff;min-height:48px;color-scheme:dark}
+.panel .solid{background:#f6ece2;color:var(--choc)}
+.note{font-size:13px;color:#b9a08d;margin:0}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rev{background:var(--paper);border-radius:22px;padding:22px;box-shadow:inset 0 0 0 1px var(--line)}
+.rev b{display:inline-block;font:700 11px var(--sans);color:#8b6b3a;background:#f3e3c5;padding:5px 9px;border-radius:999px;margin-bottom:12px}
+.rev p{margin:0 0 12px;font:500 18px/1.4 var(--serif);color:#9a8474}.rev span{font-size:13px;color:#a8917f}
+.visit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.visit p{color:var(--soft)}
+.hours{list-style:none;margin:0;padding:0}.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.hours li.today{font-weight:700}
+footer{padding:28px 0 100px;font-size:12px;color:#8f7a6b}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px -8px rgba(0,0,0,.35)}.wa svg{width:26px;height:26px}
+@media(max-width:820px){.links{display:none}.bgrid,.visit{grid-template-columns:1fr}.revs{grid-template-columns:1fr}.cview{min-height:380px}
+ .stage{height:76svh;min-height:520px}.name{font-size:17vw;top:4%}.film{height:72%;width:min(100%,72svh);aspect-ratio:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (min-width:861px){.ctl{right:84px}}
+
+.links{align-items:center}.dd{position:relative}.dd>button{font:inherit;font-size:14px;color:inherit;background:none;border:0;cursor:pointer;padding:6px 0;opacity:.85}.dd i{font-style:normal;font-size:10px;margin-left:3px}
+.dd .menu{position:absolute;top:100%;left:-14px;min-width:230px;background:#fdf8f1;border-radius:14px;padding:8px;box-shadow:0 18px 40px -14px rgba(0,0,0,.35);display:none;z-index:40}
+@media(hover:hover){.dd:hover .menu{display:block}}.dd.open .menu{display:block}
+.dd .menu a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:14px;color:#1b1511}.dd .menu a:hover{background:rgba(0,0,0,.05)}
+.burger{display:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.06);cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center;margin-left:10px}.burger span{display:block;width:16px;height:2px;background:#1b1511;border-radius:2px}
+.mnav{background:#fdf8f1;color:#1b1511;max-height:calc(100svh - 60px);overflow:auto;padding:8px 0 18px;position:relative;z-index:40}.mnav .wrap{display:block;height:auto}
+.mnav a:not(.pill),.mnav summary{display:block;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.08);text-decoration:none;font-size:16px;cursor:pointer;color:#1b1511}.mnav details a{padding-left:18px;font-size:15px;opacity:.75}.mnav .pill{margin-top:14px;display:flex}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;font-size:14px;margin-bottom:26px}.fcols b{display:block;margin-bottom:8px;color:#1b1511}.fcols a,.fcols span{display:block;padding:4px 0;text-decoration:none;color:inherit}.fcols p{margin:0}.fcols .fb{font-size:18px}
+.fine{font-size:12px;margin:0;opacity:.85}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:40px}.dl ul{list-style:none;margin:18px 0 0;padding:0}.dl li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)}.dl li span:last-child{color:#7a6e64;text-align:right}.dl .tag{font-size:12px;color:#7a6e64;margin-top:12px}
+@media(max-width:860px){.burger{display:flex}.fcols,.dl{grid-template-columns:1fr}}
+details.fold{border:1.5px solid var(--line);border-radius:14px;padding:0 14px;margin:12px 0}details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-weight:600;min-height:44px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary span{font-weight:400;opacity:.75;text-align:right}details.fold>summary::after{content:"▾";transition:transform .2s}details.fold[open]>summary::after{transform:rotate(180deg)}details.fold[open]{padding-bottom:14px}.talk{text-align:center;max-width:640px}.talk p{opacity:.8}.talk .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.talk .acts>*{font:inherit;cursor:pointer}.tod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dpick{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.dpick label,.tsel{display:grid;gap:4px;font-size:13px;opacity:.9}.dpick select,.tsel select{font:inherit;font-size:15px;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;min-height:46px;width:100%}.dpick option,.tsel option{color:#111;background:#fff}.fold .form{grid-template-columns:1fr!important}.tsel{margin-top:10px}.visit{grid-template-columns:1fr!important}@media (min-width:700px){.hero .stage .film{height:57%}}</style><script src="pick.js"></script>
+</head><body>
+<div class="sample" role="note"><strong>Sample design.</strong> Not Grace's Cake's official website.</div>
+<nav><div class="wrap"><a class="brand" href="#">Grace's Cake</a><div class="links"><div class="dd"><button type="button" aria-expanded="false">Cakes <i aria-hidden="true">▾</i></button><div class="menu"><a href="#build">Design your own</a><a href="#work">Our work</a><a href="#details">Book a call</a><a href="#shop">Also at the shop</a></div></div><a href="#visit">Visit</a></div><a class="pill solid" href="https://wa.me/2348085985452?text=Hello%20Grace%27s%20Cake%2C%20I%27d%20like%20to%20order%20a%20cake." target="_blank" rel="noopener">Order</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button></div><div class="mnav" id="mnav" hidden><div class="wrap"><details><summary>Cakes</summary><a href="#build">Design your own</a><a href="#work">Our work</a><a href="#details">Book a call</a><a href="#shop">Also at the shop</a></details><a href="#visit">Visit</a><a class="pill solid" href="tel:08085985452">Call 0808 598 5452</a></div></div></nav>
+<header class="hero" id="hero">
+ <div class="stage" id="stage">
+  <h1 class="name">GRACE'S CAKE<em>made by hand in Aguda</em></h1>
+  <div class="film" id="film"><video id="vid" muted playsinline preload="auto" poster="poster.webp" aria-label="A chocolate drip cake on a marble stand; ganache runs down its sides and a slice slides out"></video></div>
+  <span class="cap" id="cap" aria-live="polite">Ganache poured by hand</span>
+  <div class="ctl"><button id="again" type="button">Play again</button></div>
+ </div>
+ <div class="wrap">
+  <p class="lede">Birthday, wedding and party cakes from our shop on Lateef Jakande Road, Aguda. Tell us the day and the size, and we'll bake it.</p>
+  <div class="cta"><a class="pill solid big" href="https://wa.me/2348085985452?text=Hello%20Grace%27s%20Cake%2C%20I%27d%20like%20to%20order%20a%20cake." target="_blank" rel="noopener">Order a cake</a></div><p class="or"><a href="#build">Or design your own and see it first</a></p>
+  <p class="rate">★ 4.6 · 186 Google reviews</p>
+  <p class="fine">Sample cake, rendered for this design. The shop confirms its own cakes and flavours.</p>
+ </div>
+</header>
+
+<section id="work" class="gwrap"><div class="wrap" style="text-align:center">
+ <h2>Cakes from the shop.</h2><p class="sub" style="margin-left:auto;margin-right:auto">Tap the photos to swipe through them. These are stand-ins until the shop sends photos of its real cakes.</p>
+ <div class="pstack" aria-label="Photos of cakes. Tap to open.">
+  <figure><img src="g1.webp" alt="Stand-in photo: chocolate cake on a marble stand"><figcaption><b>Your photo here</b></figcaption></figure>
+  <figure><img src="g2.webp" alt="Stand-in photo: ganache running down a cake"><figcaption><b>Your photo here</b></figcaption></figure>
+  <figure><img src="g3.webp" alt="Stand-in photo: a slice coming out of a layer cake"><figcaption><b>Your photo here</b></figcaption></figure>
+  <figure><img src="g4.webp" alt="Stand-in photo: layered slice on the stand"><figcaption><b>Your photo here</b></figcaption></figure>
+  <button type="button" class="open">See all photos</button>
+ </div>
+</div></section>
+<section class="build" id="build"><div class="wrap">
+ <h2>Or design your own.</h2><p class="sub">Turn it to see the top and the side. Your words are piped on as you type.</p>
+ <div class="bgrid">
+  <div class="cview" id="cview"><canvas id="oc" aria-label="3D preview of your cake"></canvas><span class="hint">Drag to turn</span></div>
+  <div class="panel">
+   <div><label class="lab" for="msg">Words on top</label><input id="msg" type="text" maxlength="40" value="Happy Birthday Grace"></div>
+   <details class="fold"><summary>Cake options <span>Lettering, icing, finish, flavour, tiers</span></summary><div><span class="lab">Lettering</span><div class="chips" id="font"><button data-v="cursive" aria-pressed="true">Cursive</button><button data-v="plain" aria-pressed="false">Plain</button></div></div>
+   <div><span class="lab">Icing colour</span><div class="sw" id="ice">
+    <button data-v="white" aria-label="White icing" aria-pressed="false" style="background:#fffaf2"></button><button data-v="chocolate" aria-label="Chocolate icing" aria-pressed="true" style="background:#4a2616"></button><button data-v="pink" aria-label="Pink icing" aria-pressed="false" style="background:#f2a7b8"></button><button data-v="gold" aria-label="Gold icing" aria-pressed="false" style="background:#e2bd62"></button></div></div>
+   <div><span class="lab">Finish</span><div class="chips" id="fin"><button data-v="Smooth cream" aria-pressed="true">Smooth cream</button><button data-v="Chocolate drip" aria-pressed="false">Chocolate drip</button><button data-v="Blush pink" aria-pressed="false">Blush pink</button></div></div>
+   <div><span class="lab">Flavour</span><div class="chips" id="flav"><button data-v="Chocolate" aria-pressed="true">Chocolate</button><button data-v="Vanilla" aria-pressed="false">Vanilla</button><button data-v="Red velvet" aria-pressed="false">Red velvet</button></div></div>
+   <div><span class="lab">Tiers</span><div class="chips" id="tier"><button data-v="1" aria-pressed="true">1</button><button data-v="2" aria-pressed="false">2</button></div></div></details>
+   <details class="fold"><summary>Date you need it <span id="fs">Choose a date</span></summary><input id="dt" type="hidden"><div class="dpick" id="dpdt"></div></details>
+   <a class="pill solid" id="send" href="#" target="_blank" rel="noopener">Send my cake on WhatsApp</a>
+   <p class="note">Flavours and finishes here are samples for the shop to confirm. The shop agrees the price with you.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="shop" style="padding-bottom:0"><div class="wrap">
+ <h2>Also at the shop.</h2><p class="sub">Customers' Google reviews mention pastries, sandwiches and drinks at the counter. The shop confirms what's on today.</p>
+</div></section>
+
+<section id="details"><div class="wrap talk"><h2>Prices, on a call.</h2><p>Every cake is priced by size, design and date. Pick up is at the shop in Aguda. Book a call or chat with us.</p><div class="acts"><button type="button" class="pill solid" data-chat="call">Book a call</button><button type="button" class="pill" data-chat>Chat with us</button></div></div></section>
+<section id="reviews"><div class="wrap">
+ <h2>What customers say.</h2><p class="sub">Sample reviews. The shop's real reviews go here.</p>
+ <div class="revs">
+  <div class="rev"><b>Sample review</b><p>"A customer's words about their cake go here."</p><span>Customer name</span></div>
+  <div class="rev"><b>Sample review</b><p>"A second review the shop is happy to show goes here."</p><span>Customer name</span></div>
+  <div class="rev"><b>Sample review</b><p>"A third review goes here, in the customer's own words."</p><span>Customer name</span></div>
+ </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+ <div><h2>Pick up from the shop.</h2><p style="margin-top:14px">182 Lateef Jakande Rd, Aguda, Ikeja, Lagos</p>
+ <div class="cta" style="justify-content:flex-start"><a class="pill solid" href="https://maps.google.com/?cid=6067378235976473830" target="_blank" rel="noopener">Get directions</a><a class="pill line" href="tel:08085985452">0808 598 5452</a></div></div> </div></section>
+<footer><div class="wrap"><p class="fine">Grace's Cake · Aguda, Ikeja, Lagos<br>Sample design. Name, address, phone, hours and rating are from their Google Maps listing (26 Dec 2026). The cake shown is a rendered sample; flavours, finishes and reviews are placeholders for the owner to confirm.</p></div></footer>
+<a class="wa" href="https://wa.me/2348085985452" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { startOrder } from './order3d.js';
+const $ = id => document.getElementById(id);
+// ---- hero film: rendered clip with a transparent background where the browser supports it ----
+{
+  const v = $('vid'), safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+  if (safari) { document.body.classList.add('opaque'); v.src = 'hero.mp4'; } else v.src = 'hero.webm';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const caps = [[0, 'Ganache poured by hand'], [1.6, 'Running down every side']];
+  v.addEventListener('timeupdate', () => { let c = caps[0][1]; caps.forEach(([t, s]) => { if (v.currentTime >= t) c = s; }); $('cap').textContent = c; });
+  if (!reduce) { v.play().catch(() => {}); } else { $('cap').textContent = 'Chocolate and vanilla inside'; }
+  $('again').addEventListener('click', () => { v.currentTime = 0; v.play().catch(() => {}); });
+}
+// ---- order builder ----
+{
+  const S = startOrder($('cview'), $('oc'));
+  const st = { font: 'cursive', ice: 'chocolate', fin: 'Smooth cream', flav: 'Chocolate', tier: 1 };
+  const wa = m => 'https://wa.me/2348085985452?text=' + encodeURIComponent(m);
+  function upd(rebuild) {
+    const words = $('msg').value.trim();
+    if (S) { if (rebuild) S.build(st.tier, st.fin); S.drawText(words, st.font, st.ice); }
+    const dt = $('dt').value, when = dt ? new Date(dt + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : 'a date to agree';
+    $('send').href = wa(`Hello Grace's Cake, I'd like to order a ${st.tier}-tier ${st.flav.toLowerCase()} cake with a ${st.fin.toLowerCase()} finish${words ? `, with "${words}" piped on top in ${st.font} lettering and ${st.ice} icing` : ''}, for ${when}. What would it cost?`);
+  }
+  for (const [id, key] of [['font', 'font'], ['ice', 'ice'], ['fin', 'fin'], ['flav', 'flav'], ['tier', 'tier']]) {
+    $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      st[key] = key === 'tier' ? +b.dataset.v : b.dataset.v; upd(key === 'fin' || key === 'tier'); });
+  }
+  $('msg').addEventListener('input', () => upd(false)); $('dt').addEventListener('change', () => upd(false));
+  const t = new Date(); t.setDate(t.getDate() + 2); $('dt').min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  upd(true);
+  document.fonts?.load('48px "Great Vibes"').then(() => upd(false));
+  document.fonts?.load('700 48px "Playfair Display"').then(() => upd(false));
+}
+{ const d = new Date().getDay(); document.querySelectorAll('.hours li[data-d]').forEach(l => { if (+l.dataset.d === d) l.classList.add('today'); }); }
+</script>
+<style>
+.pstack{position:relative;height:clamp(300px,44vw,440px);margin:34px auto 0;max-width:980px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pstack figure{position:absolute;left:50%;top:50%;width:clamp(150px,30vw,300px);margin:0;padding:10px 10px 40px;background:#fdf8f1;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 34px rgba(20,12,6,.22);transform:translate(-50%,-50%) translate(var(--x0),var(--y0)) rotate(var(--r0));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pstack.fan figure{transform:translate(-50%,-50%) translate(var(--x1),var(--y1)) rotate(var(--r1))}
+.pstack figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px}
+.pstack figcaption{position:absolute;left:12px;right:12px;bottom:12px;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a6a5e;display:flex;justify-content:space-between;gap:8px}
+.pstack figcaption b{font-weight:700;color:#b04a2e}
+.pstack .open{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);z-index:20;font:600 14px/1 system-ui,sans-serif;border:0;border-radius:999px;padding:12px 18px;background:#1b1511;color:#fff;cursor:pointer;min-height:44px}
+.viewer{position:fixed;inset:0;z-index:100;background:rgba(10,8,6,.97);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s}
+.viewer.on{opacity:1;pointer-events:auto}
+.viewer .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.viewer .track::-webkit-scrollbar{display:none}
+.viewer .slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:64px 16px 24px;position:relative}
+.viewer .slide img{max-width:min(calc(100vw - 32px),980px);max-height:78vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.viewer .slide span{position:absolute;left:50%;top:calc(50% - min(39vh,45vw));transform:translate(-50%,-150%);font:600 11px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#fdf8f1;color:#b04a2e;padding:8px 12px;border-radius:999px}
+.viewer .bar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff;font:500 14px system-ui,sans-serif}
+.viewer button{border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:600 14px system-ui,sans-serif;min-width:44px;min-height:44px;padding:0 16px;cursor:pointer}
+.viewer .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:22px}
+.viewer .prev{left:14px}.viewer .next{right:14px}
+@media (max-width:700px){.viewer .nav{display:none}.pstack figure{width:46vw;padding:7px 7px 30px}.pstack figcaption{font-size:9px;bottom:9px}}
+.gwrap{padding-bottom:clamp(70px,9vw,110px)!important}
+@media (prefers-reduced-motion:reduce){.pstack figure{transition:none}}
+</style>
+<script>
+window.PhotoStack = function (stack) {
+  const figs = [...stack.querySelectorAll('figure')], n = figs.length, wide = () => stack.clientWidth;
+  const lay = () => {
+    const W = wide(), cw = figs[0].offsetWidth, step = Math.min(190, Math.max(18, (W - cw - 24) / Math.max(1, n - 1)));
+    figs.forEach((f, i) => {
+      const c = i - (n - 1) / 2, seed = Math.sin(i * 12.9) * 0.5;
+      f.style.setProperty('--x0', (c * 14) + 'px'); f.style.setProperty('--y0', (Math.abs(c) * 4) + 'px'); f.style.setProperty('--r0', (c * 3.5 + seed * 3) + 'deg');
+      f.style.setProperty('--x1', (c * step) + 'px'); f.style.setProperty('--y1', (Math.abs(c) * 10 - 6) + 'px'); f.style.setProperty('--r1', (c * 5 + seed * 2) + 'deg');
+      f.style.zIndex = n - Math.round(Math.abs(c) * 2);
+    });
+  };
+  lay(); addEventListener('resize', lay);
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => stack.classList.add('fan'), 250); o.disconnect(); } }), { threshold: 0.45 }).observe(stack);
+  // full viewer, swipe left and right
+  const v = document.createElement('div'); v.className = 'viewer'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Photo viewer');
+  v.innerHTML = '<div class="track"></div><div class="bar"><span class="ct"></span><button type="button" class="x">Close</button></div><button type="button" class="nav prev" aria-label="Previous">‹</button><button type="button" class="nav next" aria-label="Next">›</button>';
+  const tr = v.querySelector('.track');
+  figs.forEach(f => { const s = document.createElement('div'); s.className = 'slide'; const im = f.querySelector('img').cloneNode(); im.loading = 'eager'; s.append(im); const t = document.createElement('span'); t.textContent = 'Your photo here'; s.append(t); tr.append(s); });
+  document.body.append(v);
+  const cur = () => Math.round(tr.scrollLeft / tr.clientWidth), ct = v.querySelector('.ct');
+  const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * tr.clientWidth, behavior: 'smooth' });
+  tr.addEventListener('scroll', () => { ct.textContent = (cur() + 1) + ' of ' + n; });
+  const open = i => { v.classList.add('on'); document.body.style.overflow = 'hidden'; tr.scrollLeft = i * tr.clientWidth; ct.textContent = (i + 1) + ' of ' + n; v.querySelector('.x').focus(); };
+  const close = () => { v.classList.remove('on'); document.body.style.overflow = ''; };
+  figs.forEach((f, i) => f.addEventListener('click', e => { e.stopPropagation(); open(i); }));
+  stack.addEventListener('click', () => open(0));
+  const ob = stack.querySelector('.open'); if (ob) ob.addEventListener('click', e => { e.stopPropagation(); open(0); });
+  v.querySelector('.x').addEventListener('click', close); v.querySelector('.prev').addEventListener('click', () => go(cur() - 1)); v.querySelector('.next').addEventListener('click', () => go(cur() + 1));
+  addEventListener('keydown', e => { if (!v.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(cur() + 1); if (e.key === 'ArrowLeft') go(cur() - 1); });
+};
+document.querySelectorAll('.pstack').forEach(s => PhotoStack(s));
+</script>
+
+
+<script>
+document.querySelectorAll('.dd>button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const d = b.parentElement, o = !d.classList.contains('open'); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }));
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')); });
+addEventListener('scroll', () => document.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')), { passive: true });
+const bgr = document.querySelector('.burger'), mnv = document.getElementById('mnav');
+bgr.addEventListener('click', () => { const o = mnv.hidden; mnv.hidden = !o; bgr.setAttribute('aria-expanded', o); });
+mnv.addEventListener('click', e => { if (e.target.closest('a')) { mnv.hidden = true; bgr.setAttribute('aria-expanded', false); } });
+// a menu item that names an option picks it on the page, then scrolls there
+document.querySelectorAll('a[data-pick]').forEach(l => l.addEventListener('click', () => { const t = document.querySelector(l.dataset.pick); if (t) setTimeout(() => t.click(), 50); document.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')); }));
+</script>
+<script>(()=>{const d=document.getElementById('dt'),f=document.getElementById('fs');d.addEventListener('input',()=>{f.textContent=d.value?new Date(d.value).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'Choose a date'});})();</script>
+<script>DPick.bind(document.getElementById('dpdt'),document.getElementById('dt'),{hours:{1:[8.5,18],2:[8.5,18],3:[8.5,18],4:[8.5,18],5:[8.5,18],6:[8.5,18]},lead:2,span:90});</script><script>window.CHAT={hours:{1:[8.5,18],2:[8.5,18],3:[8.5,18],4:[8.5,18],5:[8.5,18],6:[8.5,18]},lead:2,span:90,parts:[['Morning',0,12,'in the morning'],['Afternoon',12,16,'in the afternoon'],['Evening',16,24,'in the evening']],name:"Grace's Cake",wa:'2348085985452',accent:'#2b160d',accentInk:'#f8f1e9',bg:'#fbf5ee',ink:'#2b160d',bubble:'#efe3d5',line:'#d9c6b2',font:"'DM Sans',system-ui,sans-serif",hello:"Hello, welcome to Grace's Cake.",q1:'What is the cake for?',choices:['Birthday','Wedding','Anniversary','Baby shower','Something else'],q2:'Which day do you need it?',q3:'What time will you pick it up?',callQ:'Which day should the shop call you?',msg:(w,d,t)=>`Hello Grace's Cake, I'd like to order a ${w==='Something else'?'':w.toLowerCase()+' '}cake for ${d}, to pick up ${t}.`,callMsg:(d,t)=>`Hello Grace's Cake, could you call me on ${d}, ${t}, about a cake order?`};</script><script src="chat.js"></script>
+</body></html>
